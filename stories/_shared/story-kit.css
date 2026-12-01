@@ -1,0 +1,319 @@
+/*
+ * Presentation for the stories only — none of this ships with the library.
+ * Light and dark follow the `dark` class that @storybook/addon-themes puts on <html>,
+ * the same switch the library's own tokens listen to.
+ */
+
+:root {
+  --sb-bg: #f6f7fb;
+  --sb-surface: #ffffff;
+  --sb-surface-muted: #f3f4f9;
+  --sb-border: #e4e6f0;
+  --sb-border-strong: #d3d6ea;
+  --sb-text: #151826;
+  --sb-text-muted: #5f6275;
+  --sb-text-faint: #8f92a4;
+  --sb-accent: #2f6fed;
+  --sb-accent-soft: #e8efff;
+  --sb-success: #16a34a;
+  --sb-success-soft: #e7f7ee;
+  --sb-warning: #f59e0b;
+  --sb-danger: #dc3412;
+  --sb-danger-soft: #fdecea;
+  --sb-shadow: 0 1px 2px rgb(16 24 40 / 4%), 0 4px 16px rgb(16 24 40 / 6%);
+  --sb-radius: 14px;
+  --sb-font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sb-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+
+html.dark {
+  --sb-bg: #0f111a;
+  --sb-surface: #171a26;
+  --sb-surface-muted: #1e2231;
+  --sb-border: #2a2e3f;
+  --sb-border-strong: #383d52;
+  --sb-text: #eef0ff;
+  --sb-text-muted: #afb2c5;
+  --sb-text-faint: #7d8096;
+  --sb-accent: #5e8ff5;
+  --sb-accent-soft: #1d2a4a;
+  --sb-success: #34c46e;
+  --sb-success-soft: #15301f;
+  --sb-danger: #ff6b4f;
+  --sb-danger-soft: #3a1c17;
+  --sb-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 30%);
+}
+
+body {
+  background: var(--sb-bg);
+  color: var(--sb-text);
+  font-family: var(--sb-font);
+}
+
+/* ── shell ─────────────────────────────────────────────────────────────── */
+
+.sb-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 40px 32px 56px;
+  box-sizing: border-box;
+}
+
+.sb-shell__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sb-accent);
+}
+
+.sb-shell__eyebrow::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.sb-shell__title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.sb-shell__description {
+  max-width: 68ch;
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--sb-text-muted);
+}
+
+.sb-shell__description code,
+.sb-hint code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--sb-surface-muted);
+  font-family: var(--sb-mono);
+  font-size: 0.88em;
+}
+
+.sb-card {
+  border: 1px solid var(--sb-border);
+  border-radius: var(--sb-radius);
+  background: var(--sb-surface);
+  box-shadow: var(--sb-shadow);
+}
+
+.sb-stage {
+  padding: 28px;
+  overflow-x: auto;
+}
+
+/* ── toolbar ───────────────────────────────────────────────────────────── */
+
+.sb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+}
+
+.sb-toolbar__divider {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: var(--sb-border);
+}
+
+.sb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--sb-border-strong);
+  border-radius: 8px;
+  background: var(--sb-surface);
+  color: var(--sb-text);
+  font: 500 13px var(--sb-font);
+  cursor: pointer;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.sb-btn:hover {
+  background: var(--sb-surface-muted);
+}
+
+.sb-btn:focus-visible {
+  outline: 2px solid var(--sb-accent);
+  outline-offset: 2px;
+}
+
+.sb-btn--primary {
+  border-color: transparent;
+  background: var(--sb-accent);
+  color: #fff;
+}
+
+.sb-btn--primary:hover {
+  background: var(--sb-accent);
+  filter: brightness(1.08);
+}
+
+.sb-btn--danger {
+  color: var(--sb-danger);
+}
+
+.sb-btn--danger:hover {
+  border-color: var(--sb-danger);
+  background: var(--sb-danger-soft);
+}
+
+.sb-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sb-btn:disabled:hover {
+  border-color: var(--sb-border-strong);
+  background: var(--sb-surface);
+}
+
+.sb-segmented {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--sb-surface-muted);
+}
+
+.sb-segmented button {
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--sb-text-muted);
+  font: 500 12.5px var(--sb-font);
+  cursor: pointer;
+}
+
+.sb-segmented button[aria-pressed='true'] {
+  background: var(--sb-surface);
+  color: var(--sb-text);
+  box-shadow: 0 1px 2px rgb(16 24 40 / 10%);
+}
+
+/*
+ * ── disabled TableMapping (Storybook presentation only) ──────────────────
+ * The component does not restyle its connectors or lines when disabled — a consumer greys the
+ * lines through `lineColor`, and the connectors keep their colour. These rules show the disabled
+ * look in the stories only; the library source is deliberately left as it is. The connector's
+ * inline `pointer-events: none` is lifted so the `not-allowed` cursor shows; its handlers
+ * already ignore input while disabled.
+ */
+.sb-board-frame[data-disabled] .react-table-mapping .connector {
+  background-color: var(--sb-border-strong);
+  pointer-events: auto !important;
+  cursor: not-allowed !important;
+}
+
+.sb-board-frame[data-disabled] .react-table-mapping .connector:hover {
+  scale: 1;
+}
+
+.sb-board-frame[data-disabled] .react-table-mapping .mapping-line-group path.line-base,
+.sb-board-frame[data-disabled] .react-table-mapping marker path {
+  stroke: var(--sb-text-faint);
+  stroke-opacity: 0.6;
+}
+
+/* ── activity panel ────────────────────────────────────────────────────── */
+
+.sb-activity {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px;
+  padding: 14px 18px;
+}
+
+.sb-stats {
+  display: flex;
+  gap: 18px;
+}
+
+.sb-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sb-stat__value {
+  font-size: 20px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.sb-stat__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--sb-text-faint);
+}
+
+.sb-log {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 0 20px;
+  border-left: 1px solid var(--sb-border);
+  list-style: none;
+  font-family: var(--sb-mono);
+  font-size: 12px;
+}
+
+.sb-log li {
+  display: flex;
+  gap: 10px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--sb-text-muted);
+}
+
+.sb-log li:first-child {
+  color: var(--sb-text);
+}
+
+.sb-log__type {
+  flex: none;
+  min-width: 190px;
+  color: var(--sb-accent);
+}
+
+.sb-log__empty {
+  color: var(--sb-text-faint);
+  font-family: var(--sb-font);
+}
+
+.sb-hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--sb-text-muted);
+}

@@ -1,0 +1,104 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# react-table-mapping
+
+Drag-and-drop field mapping for React: two tables joined by lines, drawn by drag, click or keyboard.
+
+The library ships three entry points. The stories are grouped the same way.
+
+{/* An HTML table on purpose: Storybook's MDX does not parse GFM pipe tables without remark-gfm. */}
+
+<table>
+  <thead>
+    <tr>
+      <th>Category</th>
+      <th>Import</th>
+      <th>What you get</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <strong>Components</strong>
+      </td>
+      <td>
+        <code>react-table-mapping</code>
+      </td>
+      <td>
+        <code>TableMapping</code> — the ready-made board with its tables, lines and stylesheet
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <strong>Headless</strong>
+      </td>
+      <td>
+        <code>react-table-mapping/headless</code>
+      </td>
+      <td>
+        <code>useMappingBoard</code> and <code>MappingCanvas</code> — the state, measuring and gestures, with no markup
+      </td>
+    </tr>
+    <tr>
+      <td>—</td>
+      <td>
+        <code>react-table-mapping/core</code>
+      </td>
+      <td>the framework-agnostic store, line geometry and drag reducer the other two are built on</td>
+    </tr>
+  </tbody>
+</table>
+
+## Which one to use
+
+Start with **Components**. Move to **Headless** when the rows must come from your own table,
+virtualised list or design system, when the layout is not two tables side by side, or when you
+do not want the library's stylesheet on the page.
+
+```tsx
+import { MappingCanvas, useMappingBoard } from 'react-table-mapping/headless';
+
+const board = useMappingBoard({ sources, targets, mappings, onMappingChange });
+
+// The root is the frame every connector is measured against: keep it relative and only as wide as its content.
+<div {...board.getRootProps({ label: 'Field mapping' })} style={{ position: 'relative', display: 'flex', gap: 160 }}>
+  <ul {...board.getConnectorGroupProps({ side: 'source', label: 'Source fields' })}>
+    {board.sources.map((field) => (
+      <li key={field.id}>
+        {String(field.name)}
+        <button {...board.getConnectorProps({ side: 'source', id: field.id })} />
+      </li>
+    ))}
+  </ul>
+
+  <ul {...board.getConnectorGroupProps({ side: 'target', label: 'Target fields' })}>
+    {board.targets.map((field) => (
+      <li key={field.id}>
+        <button {...board.getConnectorProps({ side: 'target', id: field.id })} />
+        {String(field.name)}
+      </li>
+    ))}
+  </ul>
+
+  <MappingCanvas {...board.getCanvasProps()} markers={board.markers}>
+    {board.lines.map((line) => (
+      <path
+        key={line.id}
+        d={line.path}
+        stroke="currentColor"
+        fill="none"
+        markerEnd={board.markers.normal}
+        {...board.getMappingLineProps({ id: line.id })}
+      />
+    ))}
+  </MappingCanvas>
+
+  <div {...board.getLiveRegionProps()}>{board.announcement}</div>
+</div>;
+```
+
+See **Headless/useMappingBoard** for the same thing fully styled.
+
+Use the theme and language switchers in the toolbar to see every story in light or dark, English or Korean.

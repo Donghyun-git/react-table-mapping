@@ -1,0 +1,290 @@
+/*
+ * Every visual decision for HeadlessBoardDemo — the library ships none of it.
+ * Connectors and lines are styled only through the data-* attributes the getters return:
+ * data-side, data-connecting and data-candidate on a connector, data-active on a line.
+ * The --sb-* colour tokens come from the Storybook kit; substitute your own.
+ */
+
+.hb-board {
+  position: relative;
+  display: flex;
+  gap: 180px;
+  align-items: flex-start;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.hb-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 240px;
+}
+
+.hb-column__title {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 4px;
+  padding: 0 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sb-text-faint);
+}
+
+.hb-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hb-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--sb-border);
+  border-radius: 10px;
+  background: var(--sb-surface);
+  font-size: 13.5px;
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    opacity 120ms ease;
+}
+
+.hb-row[data-linked] {
+  border-color: var(--sb-border-strong);
+}
+
+.hb-row__name {
+  flex: 1;
+  overflow: hidden;
+  font-family: var(--sb-mono);
+  font-size: 12.5px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.hb-type {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--sb-surface-muted);
+  color: var(--sb-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.hb-type[data-type='number'] {
+  background: #eef6ff;
+  color: #1d63c8;
+}
+
+.hb-type[data-type='text'] {
+  background: #f4efff;
+  color: #6d3fd1;
+}
+
+.hb-type[data-type='date'] {
+  background: #fff5e6;
+  color: #b25e00;
+}
+
+html.dark .hb-type[data-type='number'] {
+  background: #17284a;
+  color: #8bb8ff;
+}
+
+html.dark .hb-type[data-type='text'] {
+  background: #2a1f48;
+  color: #c3a8ff;
+}
+
+html.dark .hb-type[data-type='date'] {
+  background: #3a2810;
+  color: #ffc06b;
+}
+
+/* The connector: styled purely from the data attributes the getter returns. */
+.hb-connector {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 2px solid var(--sb-surface);
+  border-radius: 50%;
+  background: var(--sb-text-faint);
+  box-shadow: 0 0 0 1px var(--sb-border-strong);
+  cursor: grab;
+  appearance: none;
+  touch-action: none;
+  transform: translateY(-50%);
+  transition:
+    background 120ms ease,
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.hb-connector[data-side='source'] {
+  right: -8px;
+}
+
+.hb-connector[data-side='target'] {
+  left: -8px;
+}
+
+.hb-row[data-linked] .hb-connector {
+  background: var(--sb-accent);
+  box-shadow: 0 0 0 1px var(--sb-accent);
+}
+
+.hb-connector:hover,
+.hb-connector:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--sb-accent-soft);
+  transform: translateY(-50%) scale(1.25);
+}
+
+.hb-connector[data-connecting] {
+  background: var(--sb-warning);
+  box-shadow: 0 0 0 4px rgb(245 158 11 / 25%);
+}
+
+.hb-connector[data-candidate],
+.hb-connector[data-hovered] {
+  background: var(--sb-success);
+  box-shadow: 0 0 0 4px var(--sb-success-soft);
+}
+
+/* Lines: `data-active` is set on hover and on focus alike. */
+.hb-line path:first-child {
+  stroke: var(--sb-accent);
+  stroke-width: 1.75;
+  fill: none;
+  transition:
+    stroke 120ms ease,
+    stroke-width 120ms ease;
+}
+
+.hb-line {
+  outline: none;
+  cursor: pointer;
+}
+
+.hb-line[data-active] path:first-child {
+  stroke: var(--sb-danger);
+  stroke-width: 2.5;
+}
+
+.hb-drag-line {
+  stroke: var(--sb-accent);
+  stroke-width: 1.75;
+  stroke-dasharray: 6 5;
+  fill: none;
+}
+
+.hb-remove {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--sb-danger);
+  border-radius: 50%;
+  background: var(--sb-surface);
+  color: var(--sb-danger);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/*
+ * Disabled: only the connectors and the lines change. The getters do not mark the state on a
+ * connector, so the demo does — `data-disabled` on the root. The lines need no pointer rule:
+ * while disabled the line getter already takes them out of pointer and tab order.
+ */
+.hb-board[data-disabled] .hb-connector {
+  background: var(--sb-border-strong);
+  box-shadow: 0 0 0 1px var(--sb-border-strong);
+  cursor: not-allowed;
+}
+
+.hb-board[data-disabled] .hb-connector:hover {
+  transform: translateY(-50%);
+}
+
+/* Still focusable, so focus must stay visible — a ring, not the "ready to connect" glow. */
+.hb-board[data-disabled] .hb-connector:focus-visible {
+  outline: 2px solid var(--sb-text-faint);
+  outline-offset: 2px;
+  transform: translateY(-50%);
+}
+
+.hb-board[data-disabled] .hb-line path:first-child {
+  stroke: var(--sb-text-faint);
+  stroke-opacity: 0.6;
+}
+
+/* ── connection list ───────────────────────────────────────────────────── */
+
+.hb-connections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 4px 0 12px;
+  border: 1px solid var(--sb-border);
+  border-radius: 999px;
+  background: var(--sb-surface-muted);
+  font-family: var(--sb-mono);
+  font-size: 12px;
+}
+
+.hb-chip[data-active] {
+  border-color: var(--sb-danger);
+}
+
+.hb-chip button {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--sb-text-muted);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.hb-chip button:hover,
+.hb-chip button:focus-visible {
+  outline: none;
+  background: var(--sb-danger-soft);
+  color: var(--sb-danger);
+}
+
+.hb-toast {
+  min-height: 20px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--sb-danger);
+}
